@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Coursework 2026</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="container">
+
+<div id="headerArea">
+
+<div id="header"></div>
+
+<nav id="navbar">
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="investigate.html">Investigate</a></li>
+<li><a href="Plan and Design.html">Plan and Design</a></li>
+<li><a href="brief.html">Brief</a></li>
+<li><a href="create.html">Create</a></li>
+<li><a href="evaluation.html">Evaluation</a></li>
+<li><a href="references.html">References</a></li>
+</ul>
+</nav>
+
+</div>
+
+<div id="flex">
+
+<main>
+
+<h1>Coursework 2026</h1>
+
+<br>
+
+<h2>Evaluation</h2>
+
+<p>I think the project turned out well. The micro:bit monitors temperature automatically, the alarm triggers correctly when the threshold is exceeded and resets when it drops back down, and the buttons let you adjust the threshold without needing to touch any code. The Python program logs everything to a CSV and when you stop it the what-if analysis and risk level run straight away without having to do anything else.</p>
+
+<p>There are a few things that are not perfect though. The micro:bit temperature sensor reads the temperature of the chip itself rather than the air around it, so the readings can be a bit higher than the actual room temperature. The whole thing also needs to stay plugged into a computer over USB which would not work in a real forest. The risk level is based on just the last reading which means a single spike could make it look worse than it is.</p>
+
+<h3>Improvements</h3>
+
+<p>If I was doing this again I would add an external temperature sensor like a DHT22 which reads actual air temperature and would be more accurate. I would also look at adding wireless data sending so the micro:bit could send readings without needing to be plugged in. For the Python model it would be good to add a graph using matplotlib so you could see the temperature changing over time visually. I would also change the risk level to use an average of the last few readings instead of just the most recent one so it is less affected by sudden spikes.</p>
+
+<br>
+
+<h2>Word Count Summary</h2>
+
+<table border="1" cellpadding="8" cellspacing="0" style="font-family: Arial, Helvetica, sans-serif; font-size: 18px; border-collapse: collapse;">
+<tr style="background-color: #333333; color: white;">
+  <th>Section</th>
+  <th>Word Count</th>
+</tr>
+<tr>
+  <td>1. Meeting the brief</td>
+  <td>~210</td>
+</tr>
+<tr>
+  <td>2. Investigation</td>
+  <td>~390</td>
+</tr>
+<tr>
+  <td>3. Plan and design</td>
+  <td>~420</td>
+</tr>
+<tr>
+  <td>4. Create</td>
+  <td>~500</td>
+</tr>
+<tr>
+  <td>5. Evaluation</td>
+  <td>~200</td>
+</tr>
+<tr style="background-color: #333333; color: white;">
+  <td><strong>Total</strong></td>
+  <td><strong>~1720</strong></td>
+</tr>
+</table>
+
+</main>
+
+</div>
+
+</div>
+
+</body>
+</html>

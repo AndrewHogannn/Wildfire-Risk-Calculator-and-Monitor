@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Coursework 2026</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="container">
+
+<div id="headerArea">
+
+<div id="header"></div>
+
+<nav id="navbar">
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="investigate.html">Investigate</a></li>
+<li><a href="Plan and Design.html">Plan and Design</a></li>
+<li><a href="brief.html">Brief</a></li>
+<li><a href="create.html">Create</a></li>
+<li><a href="evaluation.html">Evaluation</a></li>
+<li><a href="references.html">References</a></li>
+</ul>
+</nav>
+
+</div>
+
+<div id="flex">
+
+<main>
+
+<h1>Coursework 2026</h1>
+
+<br>
+
+<h2>Meeting the brief</h2>
+
+<p><strong>Video is included above - it shows the micro:bit and Python program running.</strong></p>
+
+<p>1. Embedded system design
+Built a micro:bit program that works as a wildfire temperature monitor. When it starts it sets the threshold to 25 degrees and shows it on the display. The forever loop keeps checking if the temperature is above the threshold. If it is, a warning pattern shows on the LED display, a tone plays through a buzzer connected to pin P0, and an Alarm variable gets set to true so the buzzer only goes off once and doesnt keep looping. When the temperature goes back down, the screen clears, the sound stops and the alarm resets to false. Pressing A lowers the threshold by 1 degree and pressing B raises it by 1 degree, the new value shows on the display each time. Pressing A and B together shows the current temperature. The temperature sensor is the analogue input, the buttons are the digital inputs, and the LED display and buzzer are the outputs. Once it is started it runs on its own.</p>
+
+<p>2. Data collection
+The micro:bit logs the temperature and threshold every loop using the log data blocks. The Python program connects over serial and reads the same values continuously. Each reading gets saved to a CSV file with a timestamp, the temperature, the threshold and a status of OK or OVER_THRESHOLD. Every 10 readings it prints a summary showing the reading number, average temperature and current status.</p>
+
+<p>3. Process simulation and adaptive system
+After logging stops the Python model runs automatically. It does two what-if scenarios. The first one adds 5 degrees to every recorded temperature to simulate a heatwave and shows what percentage of readings would have gone over the threshold. The second one lowers the threshold by 3 degrees to simulate a more cautious alert setting and shows how many readings would have triggered a warning. After that it looks at the most recent reading and gives a risk level of LOW, MODERATE, HIGH or CRITICAL depending on how far the temperature is above the threshold. This is the adaptive part because the risk output changes automatically based on the latest data.</p>
+
+</main>
+
+</div>
+
+</div>
+
+</body>
+</html>

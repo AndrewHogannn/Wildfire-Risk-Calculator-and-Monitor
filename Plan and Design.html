@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Coursework 2026</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="container">
+<div id="headerArea">
+<div id="header"></div>
+<nav id="navbar">
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="investigate.html">Investigate</a></li>
+<li><a href="Plan and Design.html">Plan and Design</a></li>
+<li><a href="brief.html">Brief</a></li>
+<li><a href="create.html">Create</a></li>
+<li><a href="evaluation.html">Evaluation</a></li>
+<li><a href="references.html">References</a></li>
+</ul>
+</nav>
+</div>
+<div id="flex">
+<main>
+<h1>Coursework 2026</h1>
+<br>
+<h2>Plan and Design</h2>
+<p>The idea for my project was to make a low cost temperature monitoring system that could be used as an early warning system for wildfire risk. The system has two parts, a micro:bit that reads and monitors the temperature, and a Python program that logs the data and runs analysis on it.</p>
+<p>For the hardware I looked at three options. A Raspberry Pi, an Arduino and a BBC micro:bit. I ruled out the Raspberry Pi because it is more of a full computer than an embedded system and it takes longer to set up. The Arduino does not have a built in temperature sensor, buttons or a display so I would have needed extra components and wiring. I went with the micro:bit because it already has everything I needed built in. The temperature sensor is the analogue input, the two buttons are the digital inputs and the LED display is the main output. It was the simplest option to get working.</p>
+<p>For data storage I had two other options before using serial. I could have saved data directly on the micro:bit or sent it wirelessly using the radio. The micro:bit does not have much storage so that would not work for long logging sessions. The radio option would have needed a second micro:bit to receive the data. Sending over USB serial to Python was the easiest option and meant I could do more complex analysis on the computer.</p>
+<p>For the Python model I thought about using matplotlib to show a live graph but decided against it to keep things simpler. The main point of the model was the what-if scenarios and the risk level, not visualisation. I structured the model as separate functions so each part is easy to follow.</p>
+<p>The main people who would use this kind of system are forest rangers and fire services. The threshold needs to be adjustable without editing any code which is why I put it on the buttons. Anyone can press A or B to change it without knowing anything about programming.</p>
+<p>For the technology I used MakeCode to program the micro:bit because it was faster to set up the alarm logic and serial output using blocks. The buzzer is connected to pin P0 and plays a tone when the alarm triggers. For Python I used pyserial for the serial connection and the built in csv and time libraries for saving the data.</p>
+<h2>Flowchart</h2>
+<p>The flowchart below shows both sides of the system. The left side shows the micro:bit forever loop - reading temperature, checking against the threshold, triggering the alarm and LED pattern if it is exceeded, clearing the screen if it is not, and logging the data each cycle. The button events are shown separately as they run as interrupts. The right side shows the Python program - connecting to the micro:bit, the logging loop with the 10-reading summary, and the full analysis flow after Ctrl+C including both what-if scenarios and all four risk level outcomes.</p>
+<img src="Flowchart.png" alt="System Flowchart" style="max-width: 100%; height: auto;">
+<br>
+</main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Coursework 2026</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="container">
+
+<div id="headerArea">
+
+<div id="header"></div>
+
+<nav id="navbar">
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="investigate.html">Investigate</a></li>
+<li><a href="Plan and Design.html">Plan and Design</a></li>
+<li><a href="brief.html">Brief</a></li>
+<li><a href="create.html">Create</a></li>
+<li><a href="evaluation.html">Evaluation</a></li>
+<li><a href="references.html">References</a></li>
+</ul>
+</nav>
+
+</div>
+
+<div id="flex">
+
+<main>
+
+<h1>Coursework 2026</h1>
+
+<br>
+
+<h2>Create</h2>
+
+<h3>Key milestones</h3>
+
+<p>The first thing I got working was the micro:bit reading the temperature and comparing it to the threshold in the forever loop. After that I added the alarm system. I introduced a boolean variable called Alarm so the buzzer on pin P0 and the tone only go off once when the threshold is first exceeded instead of firing every loop cycle. I then added the show leds block inside the if branch so a warning pattern appears on the display when the alarm is active, and clear screen in the else branch so it resets when the temperature drops back down. The second milestone was getting the log data blocks working to record temperature and threshold on the micro:bit. The third was writing the Python program to read those values over serial and save them to a CSV file. The last milestone was writing the analysis functions for the what-if scenarios and risk level.</p>
+
+<h3>Testing</h3>
+
+<p>I tested the micro:bit alarm by holding my finger over the temperature sensor to warm it above 25 degrees. The warning LED pattern came on and the tone played. When I let go and the temperature dropped back down the screen cleared and the sound stopped. I also checked that the Alarm flag was working correctly by confirming the buzzer only triggered once and didnt keep looping. I pressed button A and B a few times to check the threshold went up and down and showed the right number on the display. For the Python side I first just printed the raw serial data to the terminal to check it was coming through correctly before I added the CSV saving. I then opened the CSV in a spreadsheet to check the timestamps, temperatures, thresholds and statuses were all recording properly. For the what-if analysis I manually checked a known value. A temperature of 20 degrees with a threshold of 25, raised by 5 degrees gives 25 which is equal to the threshold so the result should still be OK, and it was.</p>
+
+<h3>Problem encountered</h3>
+
+<p>When I first ran the Python program the data was coming through with extra quotation marks around the values, for example "20.0","25.0" instead of just 20.0,25.0. This meant when Python tried to convert them to floats it threw a ValueError and crashed. I fixed it by adding a line that strips quotation marks from the raw line before processing it. After that it worked fine and no more errors came up.</p>
+
+<h3>Description of the model</h3>
+
+<p>The Python program is split into five functions. connect_microbit() opens the serial connection on COM7 at 115200 baud. If it fails it prints a message saying to check the port and the cable rather than just crashing. log_data() runs a loop reading lines from serial, splits each line into temperature and threshold, works out the status and saves a row to the CSV with a timestamp. Every 10 readings it prints a summary line showing the reading count, average temperature so far and current status so you can see what is happening while it runs. The loop stops when you press Ctrl+C.</p>
+
+<p>The analysis is in three functions. what_if_higher_temp() goes through every saved row, adds 5 degrees to the temperature and counts how many would have gone over the threshold. It prints this as a percentage rather than printing every single row which is easier to read. what_if_lower_threshold() does the same thing but subtracts 3 degrees from the threshold instead. risk_level() takes the last row, works out the difference between the temperature and threshold and prints one of four levels, LOW, MODERATE, HIGH or CRITICAL. This is what the brief means by an adaptive system - the model automatically responds to changing environmental conditions without any manual input. If the temperature data changes, the risk output changes with it. The system does not need to be reprogrammed or adjusted, it just reacts to whatever the most recent readings show.</p>
+
+</main>
+
+</div>
+
+</div>
+
+</body>
+</html>
